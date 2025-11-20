@@ -1,0 +1,18 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "loginUser": "raf@raf.com",
+  "loginPassword": "Admin123",
+  "executionArgs": {
+    "projectName": "ai-agency-landing",
+    "projectPath": "/Users/rafiulm/ai-agency-landing",
+    "testIds": [],
+    "additionalInstruction": "",
+    "envs": {
+      "API_KEY": "sk-user-euro66FEeBPPn2XXLnToGS_GQsVwjC_3Z4FpBu2o4HvXt77qbo2_NX08wZRipyxn35BQUScDnWVZ3r1hu0v0tFQ1cMKb2IyPvJ6XOLy2penPWlTIHLDG4DzSjhBlRE6fCCg"
+    }
+  },
+  "proxy": "http://5dee511c-c332-4b6d-9645-4f93900112a8:QjWTqBoQEZYFQ7wlx6WLC0a9aCJM3auq@tun.testsprite.com:8080"
+}

@@ -1,0 +1,78 @@
+{
+  "tech_stack": [
+    "TypeScript",
+    "Next.js 16 (App Router)",
+    "React 19",
+    "Tailwind CSS 4",
+    "Drizzle ORM with better-sqlite3 (SQLite)",
+    "Better Auth",
+    "React Three Fiber & Three.js",
+    "React Markdown with remark-gfm"
+  ],
+  "features": [
+    {
+      "name": "Landing Page Sections",
+      "description": "Marketing homepage composed of reusable sections (navbar, hero, features, pricing, CTA, footer) wired together in app/page.tsx with shared typography/theme from app/layout.tsx and globals.css.",
+      "files": [
+        "app/page.tsx",
+        "app/layout.tsx",
+        "app/globals.css",
+        "components/Navbar.tsx",
+        "components/Hero.tsx",
+        "components/Features.tsx",
+        "components/Pricing.tsx",
+        "components/Footer.tsx",
+        "components/ui/Button.tsx"
+      ]
+    },
+    {
+      "name": "3D Network Scene",
+      "description": "Client-side React Three Fiber scene with animated particles and glowing core used inside the hero to visualize AI networking.",
+      "files": [
+        "components/3d/Scene.tsx",
+        "components/3d/NetworkShape.tsx",
+        "types/maath.d.ts"
+      ]
+    },
+    {
+      "name": "Blog Listing & Article Rendering",
+      "description": "Server components that query Drizzle ORM for published posts, format metadata, and render markdown content for individual blog articles.",
+      "files": [
+        "app/blog/page.tsx",
+        "app/blog/[slug]/page.tsx",
+        "db/schema.ts",
+        "db/index.ts"
+      ]
+    },
+    {
+      "name": "Admin CMS Dashboard",
+      "description": "Authenticated dashboard with server actions to create, update, publish, and delete posts plus a live markdown editor/preview for editors.",
+      "files": [
+        "app/(dashboard)/admin/page.tsx",
+        "app/(dashboard)/admin/layout.tsx",
+        "app/(dashboard)/admin/actions.ts",
+        "components/admin/PostManager.tsx",
+        "components/admin/SignOutButton.tsx"
+      ]
+    },
+    {
+      "name": "Email & Password Authentication",
+      "description": "Better Auth configuration with Drizzle adapter, API route handlers, and client-side login/signup forms that gate dashboard access and support redirects.",
+      "files": [
+        "auth.ts",
+        "app/api/auth/[...betterAuth]/route.ts",
+        "components/auth/LoginForm.tsx",
+        "components/auth/SignupForm.tsx",
+        "lib/auth-client.ts"
+      ]
+    },
+    {
+      "name": "Content Utilities",
+      "description": "Shared helpers for slug/excerpt generation plus blog schema exports consumed across server actions and routes.",
+      "files": [
+        "lib/blog.ts",
+        "db/schema.ts"
+      ]
+    }
+  ]
+}

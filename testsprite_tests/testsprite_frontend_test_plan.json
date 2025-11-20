@@ -1,0 +1,417 @@
+[
+  {
+    "id": "TC001",
+    "title": "Homepage Load and Section Display",
+    "description": "Verify that all homepage sections (Navbar, Hero with 3D scene, Features grid, Pricing cards, CTA section, Footer) render correctly with expected content and styling.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the homepage URL"
+      },
+      {
+        "type": "assertion",
+        "description": "Check Navbar is visible with correct links"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify Hero section displays the 3D animated network scene properly with glowing particles"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm Features grid displays all feature items with correct text"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure Tiered Pricing cards appear with correct pricing tiers and content"
+      },
+      {
+        "type": "assertion",
+        "description": "Check persistent CTA button is visible at bottom of the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify Footer section renders with neon-themed styling and contains expected elements"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "3D Network Hero Animation Interaction",
+    "description": "Validate that the React Three Fiber 3D network scene in the Hero section initializes and animates glowing particles as expected without rendering errors.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to homepage where Hero with 3D network scene is present"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm the WebGL canvas loads successfully"
+      },
+      {
+        "type": "assertion",
+        "description": "Validate floating glowing particles animate continuously and smoothly"
+      },
+      {
+        "type": "assertion",
+        "description": "Check that no rendering errors or warnings appear in browser console"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Blog Listing Page Displays Published Posts Sorted By Date",
+    "description": "Ensure the public blog listing page queries and displays only published blog posts sorted descending by publish date, and supports Indonesian localized date formats.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the blog listing page URL"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that only published blog posts are shown, no drafts or unpublished content appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm blog posts are displayed sorted by publish date descending"
+      },
+      {
+        "type": "assertion",
+        "description": "Check date formats on posts are localized to Indonesian locale"
+      },
+      {
+        "type": "assertion",
+        "description": "If no published posts exist, confirm an appropriate empty state message is shown"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Individual Blog Article Rendering with Markdown",
+    "description": "Verify that individual blog articles render correctly and fully support GitHub-Flavored Markdown syntax including live code blocks, lists, links, and images.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to an individual blog article URL"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm the article content is rendered properly with markdown formatting applied"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that code blocks render with syntax highlighting and line breaks"
+      },
+      {
+        "type": "assertion",
+        "description": "Check ordered and unordered lists display correctly with proper indentation"
+      },
+      {
+        "type": "assertion",
+        "description": "Validate that links and images embedded in markdown are rendered and clickable/visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure the article's publish date is formatted correctly to Indonesian locale"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Authentication Login Success",
+    "description": "Verify that registered users can successfully log in using email and password, receive proper redirects, and access the admin dashboard.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page"
+      },
+      {
+        "type": "action",
+        "description": "Input valid registered email and correct password"
+      },
+      {
+        "type": "action",
+        "description": "Click the login button"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm user is redirected to the admin dashboard page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that dashboard content is accessible"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Authentication Login Failure with Invalid Credentials",
+    "description": "Ensure that login attempts using incorrect email or password are rejected with inline error messages without page redirects.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to login page"
+      },
+      {
+        "type": "action",
+        "description": "Input registered email with incorrect password"
+      },
+      {
+        "type": "action",
+        "description": "Click login button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an inline error message indicating invalid credentials is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Check that the login form remains on screen without redirect"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Signup Page Accessibility Controlled by Environment Flag",
+    "description": "Confirm the signup page is only accessible when the SIGNUP_ENABLED environment flag is true and is blocked or unavailable otherwise.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Set SIGNUP_ENABLED flag to false and try to navigate to signup page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the signup page is inaccessible, returns 404 or redirects away"
+      },
+      {
+        "type": "action",
+        "description": "Set SIGNUP_ENABLED flag to true and navigate to signup page"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm the signup form loads properly and is interactive"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Admin Dashboard Blog Post Management",
+    "description": "Test creation, updating, publishing, and deletion of blog posts from admin dashboard with live markdown editor and real-time UI feedback.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in to admin dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Create a new blog post using live markdown editor with title, content, and metadata"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm UI shows success feedback and new post appears in the post list"
+      },
+      {
+        "type": "action",
+        "description": "Update the newly created post content and save changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated content is reflected immediately with no errors"
+      },
+      {
+        "type": "action",
+        "description": "Publish the post"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm post status changes to published and is visible on public blog listing"
+      },
+      {
+        "type": "action",
+        "description": "Delete the post"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify post is removed from admin dashboard and no longer visible publicly"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Blog Post Publishing Time Constraint",
+    "description": "Ensure blog posts can be created, edited, previewed, and published in under 10 minutes including markdown rendering preview.",
+    "category": "performance",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform full cycle to create a new post with markdown content, preview it, and publish"
+      },
+      {
+        "type": "assertion",
+        "description": "Measure elapsed time from start of creation to post published state is less than 10 minutes"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Failed Login Attempt Rate Monitoring",
+    "description": "Verify that failed login attempts due to authentication issues remain below 2% of total attempts to ensure robust security and user experience.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate or monitor real login attempts including successful and failed"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm failed login attempts do not exceed 2% of total"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Slug Generation Utility",
+    "description": "Test the shared slug generation helper to verify it converts blog post titles into URL-safe and unique slugs correctly.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Invoke slug generation utility with edge case titles containing special characters, spaces, uppercase letters"
+      },
+      {
+        "type": "assertion",
+        "description": "Validate output slug contains only lowercase url-safe characters and hyphens, with no trailing or leading hyphens"
+      },
+      {
+        "type": "action",
+        "description": "Generate slug from duplicate titles"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm slugs are unique by appending identifiers if necessary"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Excerpt Generation from Markdown Content",
+    "description": "Ensure the excerpt generation helper correctly extracts a brief and meaningful summary snippet from blog markdown content.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Pass various markdown content samples including headings, lists, code blocks to the excerpt utility"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the returned excerpt is a clean text summary without markdown syntax, truncated to expected length"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Admin Dashboard Authentication Enforcement",
+    "description": "Verify that the admin dashboard routes and actions are secured and only accessible by authenticated users, redirecting unauthenticated users to the login page.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Attempt access to admin dashboard URL without authentication"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm redirect to login page occurs"
+      },
+      {
+        "type": "action",
+        "description": "Log in with valid credentials"
+      },
+      {
+        "type": "action",
+        "description": "Access admin dashboard URL"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm dashboard content loads without errors"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Persistent CTA Button Functionality",
+    "description": "Test the persistent call-to-action button at the bottom of the homepage for visibility, accessibility, and click functionality resulting in contact form or signup navigation.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Load homepage and identify persistent CTA button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify button is visible and styled as per neon theme"
+      },
+      {
+        "type": "action",
+        "description": "Click the CTA button"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm navigation to agency contact page or signup page occurs"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Error Handling on Server Actions in Admin Dashboard",
+    "description": "Ensure server-side actions for create, update, publish, and delete blog posts handle errors gracefully, providing real-time error feedback to the user without crashes.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate server error during blog post creation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user receives descriptive error feedback inline without page reload"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to update a deleted or non-existent post"
+      },
+      {
+        "type": "assertion",
+        "description": "Check appropriate error message is shown"
+      },
+      {
+        "type": "action",
+        "description": "Trigger failure in publish or delete action"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm UI responds with error notification and no inconsistent state occurs"
+      }
+    ]
+  }
+]
